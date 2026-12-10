@@ -1,0 +1,265 @@
+dialog.winter-projector {
+  --brass: #dcbb80;
+  --shell: #192320;
+  --reel: #372a21;
+  --silver: #f3e9d2;
+  box-sizing: border-box;
+  width: min(920px, calc(100vw - 44px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  color: var(--silver);
+  background: var(--shell);
+  border: 1px solid #76694b;
+  border-radius: 9px;
+  box-shadow: 0 0 0 3px #0e161380, 0 25px 80px #010a09ad;
+  overscroll-behavior: contain;
+  color-scheme: dark;
+}
+.winter-projector::backdrop {
+  background: #08100ff0;
+  backdrop-filter: blur(7px);
+}
+.projector-header,
+.projector-console {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.projector-header {
+  padding: 13px 24px;
+  background: linear-gradient(0deg,#19211e,#26342d);
+  border-bottom: 1px solid #665937;
+}
+.projector-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font: 400 20px/1.2 var(--cn);
+  letter-spacing: .12em;
+}
+.projector-header h2 em { font: italic 15px Georgia, serif; letter-spacing: -.02em; color: #d9bd92; }
+.projector-header button small, .projector-play small { font: italic 12px Georgia, serif; }
+.projector-header button small { color: #d7cbb2; }
+.projector-spool {
+  width: 22px;
+  height: 22px;
+  border: 1px solid #d2ad6c;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 26%,#253027 15%,transparent 17%),
+    radial-gradient(circle at 72% 61%,#253027 15%,transparent 17%),
+    radial-gradient(circle at 28% 61%,#253027 15%,transparent 17%),
+    radial-gradient(circle at 50% 50%,#52462d 7%,transparent 9%),
+    linear-gradient(120deg,#c4a56d,#dabf80 45%,#82704a);
+}
+.is-playing .projector-spool { animation: projector-feed 4s linear infinite; }
+@keyframes projector-feed { to { transform: rotate(360deg); } }
+.projector-header button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 0 0 10px;
+  font-size: 12px;
+  color: #dfd7c2;
+}
+.projector-header button span { font: 26px/1 var(--serif); }
+.projector-gate {
+  position: relative;
+  padding: 13px clamp(10px,4vw,48px);
+  background:
+    linear-gradient(90deg,#18201d,transparent 3%,#26312a 4%,#121914 6%,transparent 8% 92%,#121914 94%,#26312a 96%,transparent 97%,#17201b),
+    #18221c;
+  border-bottom: 1px solid #354037;
+}
+.projector-screen {
+  position: relative;
+  height: min(49dvh, 435px);
+  min-height: 118px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 2px;
+  background: #080c0b;
+  box-shadow: 0 0 0 1px #080c0b,0 0 0 3px #4e503f,0 0 0 4px #121a17;
+}
+.projector-screen::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: radial-gradient(ellipse at center,transparent 56%,#080e0b26 85%,#07080555 100%);
+  box-shadow: inset 0 0 6px #080e0a55;
+}
+.projector-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #080c0b;
+}
+.projector-missing {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 16px;
+}
+.projector-console { padding: 14px 24px; }
+.projector-caption {
+  min-width: 0; max-height: 23dvh; overflow: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: #8c7757 transparent;
+}
+.projector-caption:focus-visible { outline: 1px solid #ceb17d; outline-offset: 3px; }
+.projector-moment { color: #d9bf8e; font: 12px/1.65 Georgia, var(--cn); }
+.projector-moment:has(.projector-act[hidden], time[hidden]) { gap: 0; }
+.projector-act:not([hidden])::after { content: " / "; margin: 0 .35em; opacity: .6; }
+.projector-title-en { display: block; margin: 3px 0 10px; color: #d9c3a2; font: italic 16px/1.3 Georgia, serif; }
+.projector-caption > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 12px; }
+.projector-caption h3 {
+  margin: 0;
+  font: 400 clamp(18px,2.4vw,24px)/1.4 var(--cn);
+  overflow-wrap: anywhere;
+}
+.projector-caption time { color: #cab991; font-variant-numeric: tabular-nums; font-size: 12px; }
+.projector-caption p {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  margin: 3px 0 0;
+  font: 14px/1.7 var(--cn);
+  color: #d5d4c4;
+}
+.projector-caption .projector-note-en {
+  margin-top: .6em; font: 14px/1.55 Georgia, serif; color: #c7c3b7;
+}
+.projector-hands [lang=en] { font-family: Georgia,serif; color:#c8bfae; }
+.projector-transport { display: flex; flex: none; align-items: center; gap: 4px; }
+.projector-counter {
+  color: var(--brass);
+  font: 14px var(--serif);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1.1px;
+  margin-right: 10px;
+  white-space: nowrap;
+}
+.projector-transport button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 8px;
+  border-radius: 4px;
+}
+.projector-jog { border: 1px solid #646a56; color: #ded6be; }
+.projector-play {
+  position:relative;
+  color: #18201a;
+  background: linear-gradient(115deg,#e5cf9e,#ceb583 65%,#dbc295);
+  gap: 7px;
+  font-weight: 600;
+}
+.projector-play::after {
+  content:"";position:absolute;bottom:2px;left:8px;right:8px;height:2px;background:#645234;
+  transform-origin:left;transform:scaleX(var(--gesture-hold,0));pointer-events:none;
+}
+.projector-play i {
+  width: 10px;
+  height: 12px;
+  background: currentColor;
+  clip-path: polygon(0 0,100% 50%,0 100%);
+}
+.is-playing .projector-play i { clip-path: polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%); }
+.projector-exposure { height: 2px; background: #5b5038; }
+.projector-exposure b { display: block; height: 100%; transform-origin: left; background: #efd39c; }
+.projector-reel {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #8c7857 #2e241d;
+  padding: 13px 24px;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 9px,#ba9b6b 9px 14px,transparent 14px 22px) 0 4px / 100% 3px no-repeat local,
+    repeating-linear-gradient(90deg,transparent 0 9px,#ba9b6b 9px 14px,transparent 14px 22px) 0 calc(100% - 4px) / 100% 3px no-repeat local,
+    linear-gradient(0deg,#30241e,var(--reel) 35% 80%,#30241e);
+}
+.projector-reel button {
+  position: relative;
+  flex: 0 0 61px;
+  height: 41px;
+  padding: 0;
+  background: #181812;
+  border: 1px solid #766849;
+  border-radius: 2px;
+}
+.projector-reel img { width: 100%; height: 100%; object-fit: cover; opacity: .62; }
+.projector-reel button[aria-current] { outline: 2px solid #ebc987; outline-offset: 1px; }
+.projector-reel button[aria-current] img,
+.projector-reel button:hover img { opacity: 1; }
+.projector-reel span {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 1px 3px;
+  background: #10140fe8;
+  font: 10px/1.2 var(--serif);
+  color: #e8d3a3;
+  pointer-events: none;
+}
+.projector-hands { margin: 0; padding: 8px 24px; color: #e2dac6; font-size: 12px; }
+.winter-projector button:focus-visible { outline: 2px solid #faf0c9; outline-offset: 2px; }
+@media (max-width: 650px) {
+  dialog.winter-projector { width: calc(100vw - 20px); max-height: calc(100dvh - 20px); }
+  .projector-header { padding: 6px 15px; }
+  .projector-header h2 { font-size: 18px; }
+  .projector-console { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 15px; }
+  .projector-transport { justify-content: flex-end; }
+  .projector-counter { margin-right: auto; }
+  .projector-screen { height: min(43dvh, 410px); }
+  .projector-reel { padding-left: 15px; padding-right: 15px; }
+  .projector-hands { padding-inline: 15px; }
+}
+@media (max-height: 470px) {
+  .projector-header { padding-block: 0; }
+  .projector-console { flex-direction: row; align-items: center; padding-block: 5px; }
+  .projector-screen { height: 40dvh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-playing .projector-spool { animation: none; }
+}
+@media (min-width: 780px) and (min-height: 480px) {
+  dialog.winter-projector[open] {
+    display: grid;
+    grid-template-columns: minmax(0,1.85fr) minmax(248px,1fr);
+    width: min(1110px,calc(100vw - 48px));
+  }
+  .projector-header, .projector-exposure, .projector-reel, .projector-hands { grid-column: 1 / -1; }
+  .projector-gate { padding: 20px 16px 20px 20px; display: grid; align-items: center; }
+  .projector-screen { height: min(50dvh,438px); }
+  .projector-console {
+    align-self: stretch; min-width: 0; flex-direction: column; align-items: stretch;
+    gap: 16px; padding: 25px 22px 20px; border-left: 1px solid #635d44;
+    background: linear-gradient(110deg,#242d28,#1a2520 75%);
+  }
+  .projector-caption { max-height: min(calc(50dvh - 65px),372px); padding-right: 5px; }
+  .projector-caption h3 { font-size: clamp(21px,2.3vw,31px); line-height: 1.45; }
+  .projector-moment { margin-bottom: 8px; }
+  .projector-caption p { font-size: 16px; }
+  .projector-caption .projector-note-en { font-size: 15px; }
+  .projector-transport { justify-content: flex-end; padding-top: 11px; border-top: 1px solid #a28e633e; }
+  .projector-counter { margin-right: auto; }
+}
+@media (max-width: 480px) {
+  .projector-header { gap: 6px; }
+  .projector-header h2 { flex-wrap: wrap; gap: 3px 7px; }
+  .projector-header h2 em { font-size: 12px; }
+  .projector-header button { gap: 4px; white-space: nowrap; }
+  .projector-caption { max-height: 29dvh; }
+}

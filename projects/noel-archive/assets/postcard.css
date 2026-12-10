@@ -1,0 +1,257 @@
+/* The two leaves of the album share a spine: a photographic mount on
+   the left and a folded letter on the right. On a phone they stack. */
+#modal.modal-photo {
+  --mat: #203732;
+  --print: #f4ead2;
+  --ink: #30362c;
+  --graphite: #635744;
+  --oxide: #894737;
+  --rule: #b6a68a;
+  width: min(1096px, calc(100% - 52px));
+  max-width: none;
+  max-height: 92dvh;
+  padding: 0;
+  border: 1px solid #ac9e80;
+  border-radius: 3px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--ink);
+  background: #eee4cf;
+  box-shadow: 0 22px 90px #07140db3, 1px 2px #998d73;
+}
+#modal.modal-photo::backdrop { background: #0a1613d9; backdrop-filter: blur(5px); }
+#modal.modal-photo[open] { display: grid; grid-template-columns: minmax(0, 1fr); }
+#modal.modal-photo #modal-content {
+  grid-area: 1/1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+#modal.modal-photo .modal-close {
+  grid-area: 1/1;
+  position: sticky;
+  align-self: start;
+  justify-self: end;
+  margin: 12px 12px 0 0;
+  width: 33px;
+  height: 33px;
+  top: 12px;
+  right: auto;
+  z-index: 4;
+  color: #4c493c;
+  background: #f2ead9;
+  border-color: #b8a98d;
+}
+#modal.modal-photo button:focus-visible, .postcard-message:focus-visible {
+  outline: 2px solid #98513d;
+  outline-offset: 3px;
+}
+#modal.modal-photo .reading-plate :focus-visible { outline-color: #f3ce91; }
+
+/* The off-white border belongs to the print itself so magnification and
+   turning the page continue to use the photograph's true bounds. */
+.reading-plate {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(15px, 3vh, 27px);
+  align-items: center;
+  min-width: 0;
+  min-height: clamp(455px, 64vh, 584px);
+  padding: clamp(22px, 3.1vw, 43px);
+  color: #f4e7cd;
+  background:
+    linear-gradient(90deg,transparent 95%,#081b1a81),
+    repeating-linear-gradient(29deg, transparent 0 3px, #c1cec404 3px 4px),
+    radial-gradient(ellipse at 30% 33%,#344b43,transparent 78%), var(--mat);
+}
+.print-register { display: flex; align-items: baseline; gap: 9px; color: #dfcfa9; border-top: 1px solid #b3ac8c63; padding-top: 8px; }
+.print-register span:first-child { font: 12px/1.2 var(--cn); letter-spacing: .17em; }
+.print-register i { font: italic 15px/1.15 var(--serif); }
+.print-register span:last-child { margin-left: auto; font: 11px/1.2 'Courier New', monospace; letter-spacing: .12em; }
+#modal .postcard-stage {
+  position: relative;
+  width: 100%;
+  align-self: center;
+  background: #152522;
+  border: 5px solid #e7ddc8;
+  box-shadow: 0 4px 12px #06191255, 0 0 0 1px #151e19a8;
+}
+#modal .postcard-stage .preview-photo { height: auto; max-height: 54dvh; aspect-ratio: 3/2; object-fit: contain; }
+#modal .postcard-stage .photo-loupe-button { left: 7px; bottom: 8px; border-radius: 2px; min-height: 33px; }
+#modal .reading-plate .detail-head { border-bottom: 1px solid #b3ac8c63; padding-bottom: 14px; gap: 14px; }
+#modal .reading-plate h2 { margin: 0; min-width: 0; color: #f6ebd7; font: 400 clamp(23px,2.75vw,39px)/1.14 var(--display-cn); }
+#modal .reading-plate h2 i { margin-top: 6px; color: #d8c99f; font: italic 20px/1.16 var(--serif); }
+#modal .reading-plate .round { width: 35px; height: 35px; color: #e9dfc5; border-color: #bbba9b7d; }
+#modal .reading-plate .round:hover { background: #efe2c51a; }
+
+/* Cotton rag paper, with a slightly darker gutter where the leaves meet. */
+#modal .detail {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto auto auto;
+  align-content: start;
+  min-width: 0;
+  padding: clamp(23px, 3.3vw, 49px) clamp(23px, 3.4vw, 52px) 21px;
+  background:
+    linear-gradient(90deg,#a28c6833,#e0d1b329 2%,transparent 8%),
+    repeating-linear-gradient(113deg, transparent 0 6px,#92795c06 6px 7px),
+    linear-gradient(130deg,#f7efdf,#f1e6cf 82%,#e8d9bc);
+}
+#modal .detail > * { grid-column: 1/-1; min-width: 0; }
+#modal .detail .eyebrow { grid-row: 1; padding: 0 24px 12px 0; margin: 0; color: var(--graphite); font: 11px/1.55 var(--sans); letter-spacing: .045em; border-bottom: 1px solid #ac9a7d70; }
+.letter-clue, .postcard-back { grid-row: 2; align-self: center; padding: 25px 0; }
+.letter-question, .postcard-person { margin: 0; font: 400 clamp(24px,2.6vw,37px)/1.2 var(--display-cn); color: #563c30; letter-spacing: .035em; }
+.letter-question-en, .postcard-person-en { display: block; margin-top: 4px; color: var(--oxide); font: italic 19px/1.25 var(--serif); }
+#modal .detail .detail-text { margin: 22px 0 0; padding-left: 13px; border-left: 2px solid #9c7e58; font: 18px/1.7 KaiTi, STKaiti, var(--cn); color: #3d392e; }
+#modal .detail .detail-text i { margin-top: 3px; color: var(--graphite); font: italic 16px/1.4 var(--serif); }
+.letter-gesture { display: none; }
+.detail:has(#hand-hud:not([hidden])) .letter-gesture { display: block; margin-top: 13px; color: var(--graphite); font: 12px/1.6 var(--sans); }
+.letter-gesture i { margin-left: 4px; font: italic 14px/1.4 var(--serif); }
+.letter-controls { grid-row: 3; }
+
+/* The triangular flap and the wax impression make the entire envelope
+   a recognisable press target. The same button folds the open sheet. */
+.postcard-switch {
+  width: 100%;
+  min-height: 121px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 12px 17px;
+  border: 1px solid #b29a76;
+  border-radius: 2px;
+  background:
+    linear-gradient(29deg, transparent 48%,#a78a633e 50%,transparent 51%) bottom left/50% 82% no-repeat,
+    linear-gradient(-29deg, transparent 48%,#a78a633e 50%,transparent 51%) bottom right/50% 82% no-repeat,
+    linear-gradient(120deg, #e4d4b6,#f1e4c9 65%,#dec9a8);
+  box-shadow: 1px 3px 5px #7c634136, inset 0 0 0 3px #f5e8cd66;
+  color: #513a2c;
+  text-align: left;
+}
+.postcard-switch::before, .postcard-switch::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 30%;
+  clip-path: polygon(0 0,100% 0,55% 81%,50% 87%,45% 81%);
+  pointer-events: none;
+}
+.postcard-switch::before { background: #9b815e; transform: translateY(1.5px); opacity: .85; }
+.postcard-switch::after { background: linear-gradient(157deg,#f4ead3,#dfcda9); }
+.envelope-wax {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: 41px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  color: #edc5a5;
+  font: 22px/1 KaiTi, STKaiti, var(--cn);
+  border-radius: 45% 48% 41% 46% / 45% 49% 44% 53%;
+  border: 2px solid #9b5342;
+  background: radial-gradient(ellipse at 35% 15%,#b9755c,#8b4236 64%,#783b31);
+  box-shadow: inset 0 0 0 2px #ae6c56,inset 0 0 0 3px #793e33,1px 2px 2px #6c513b71;
+  transform: translate(-50%,-50%) rotate(-8deg);
+  text-shadow: 0 1px #6b382e;
+}
+.envelope-label { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 7px; }
+.postcard-switch-caption { font: 15px/1.5 var(--cn); }
+.postcard-switch-en { color: #67523b; font: italic 14px/1.35 var(--serif); }
+.envelope-arrow { margin-left: auto; align-self: flex-end; color: var(--oxide); font-size: 16px; }
+@media (hover: hover) { .postcard-switch:hover .envelope-wax { filter: brightness(1.1); } }
+
+.postcard-letterhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 19px; }
+.postcard-person { color: #773d32; font-size: clamp(27px, 2.8vw, 41px); }
+.postcard-seal {
+  display: grid;
+  place-items: center;
+  width: 36px; height: 40px; flex-shrink: 0;
+  border: 3px double #954d3c; border-radius: 2px 2px 4px 1px;
+  color: #914633;
+  font: 25px/1 KaiTi, STKaiti, var(--cn);
+  transform: rotate(-5deg);
+}
+.postcard-note, .postcard-note-en { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.postcard-note {
+  font: 17px/1.84 KaiTi, STKaiti, var(--cn); color: #38392d; letter-spacing: .04em;
+  background: repeating-linear-gradient(to bottom,transparent 0 calc(1.84em - 1px),#a28b6340 calc(1.84em - 1px) 1.84em);
+}
+.postcard-note-en { margin-top: 12px; font: 15px/1.5 Georgia,serif; color: #615342; }
+@media (min-width: 781px) {
+  .postcard-message { max-height: max(200px, 43dvh); overflow-y: auto; overscroll-behavior-y: contain; scrollbar-color: #ae9c7e transparent; scrollbar-width: thin; }
+}
+#modal .reading-open .letter-controls { grid-column: 1; }
+#modal .reading-open .postcard-switch, #modal .reading-open .continue-letter { min-height: 42px; border: 0; border-radius: 2px; box-shadow: none; }
+#modal .reading-open .postcard-switch { width: auto; padding: 5px 4px; align-items: center; background: transparent; }
+#modal .reading-open .postcard-switch::before, #modal .reading-open .postcard-switch::after,
+#modal .reading-open .envelope-wax, #modal .reading-open .envelope-arrow { display: none; }
+#modal .reading-open .envelope-label { flex-direction: column; gap: 0; }
+#modal .reading-open .postcard-switch-caption { font-size: 13px; }
+#modal .reading-open .postcard-switch-en { font-size: 12px; }
+#modal .reading-open .continue-letter {
+  grid-area: 3 / 2;
+  display: block;
+  width: fit-content;
+  justify-self: end;
+  max-width: calc(100% - 8px);
+  padding: 8px 12px;
+  margin: 0;
+  background: #344b3e;
+  color: #fff0d7;
+  font: 13px/1.55 var(--sans);
+}
+#modal .reading-open .continue-letter:hover { background: #254034; }
+#modal .detail-foot { grid-row: 4; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 8px 0 0; margin: 19px 0 0; border-color: #ac9a7d88; gap: 2px 7px; }
+#modal .detail-foot > div { display: flex; flex-wrap: wrap; justify-content: flex-start; }
+#modal .detail-foot time { color: #6d614c; font: 11px/1.5 'Courier New',monospace; letter-spacing: .025em; white-space: nowrap; }
+#modal .detail-foot button { min-height: 33px; padding: 4px; gap: 4px; font-size: 11px; }
+#modal .detail-foot button svg { width: 13px; height: 13px; }
+#modal .detail #hand-hud { grid-row: 5; }
+#modal .detail [hidden] { display: none; }
+.postcard-accessible { width: 1px; height: 1px; position: absolute; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+#modal.modal-photo.print-arriving { background: transparent; border-color: transparent; box-shadow: none; overflow: visible; }
+#modal.print-arriving .reading-plate { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .postcard-switch:hover .envelope-wax { transform: translate(-50%, -54%) rotate(-5deg); }
+  .envelope-wax { transition: transform 210ms ease-out; }
+  .reading-open .postcard-back { animation: letter-unfold 430ms cubic-bezier(.18,.7,.22,1) both; transform-origin: center top; }
+  .reading-open .postcard-seal { animation: seal-set 340ms 120ms both; }
+  @keyframes letter-unfold { from { opacity: .15; transform: perspective(700px) rotateX(-6deg) translateY(5px); } to { opacity: 1; transform: none; } }
+  @keyframes seal-set { from { opacity: .25; transform: rotate(-8deg) scale(1.12); } to { opacity: 1; transform: rotate(-5deg); } }
+}
+
+@media (min-width: 781px) and (max-width: 915px) {
+  #modal.modal-photo { width: calc(100% - 28px); }
+  .reading-plate { padding: 23px; }
+  #modal .detail { padding: 25px 21px 15px; }
+}
+@media (max-width: 780px) {
+  #modal.modal-photo { width: min(560px, calc(100% - 20px)); max-height: 95dvh; }
+  #modal.modal-photo #modal-content { grid-template-columns: minmax(0, 1fr); }
+  #modal.modal-photo .modal-close { top: 8px; margin: 8px 8px 0 0; }
+  .reading-plate { min-height: 0; padding: 14px clamp(15px,4vw,24px); gap: 10px; }
+  .print-register { padding: 3px 38px 0 0; border-top: none; }
+  .print-register span:first-child { font-size: 11px; }
+  #modal .postcard-stage { width: fit-content; max-width: 100%; justify-self: center; border-width: 3px; }
+  #modal .postcard-stage .preview-photo { width: auto; max-width: 100%; height: auto; max-height: clamp(135px,26dvh,242px); }
+  #modal .reading-plate .detail-head { padding: 0; border: 0; }
+  #modal .reading-plate h2 { font-size: clamp(21px, 5.3vw, 26px); }
+  #modal .reading-plate h2 i { font-size: 16px; margin-top: 2px; }
+  #modal .reading-plate .round { width: 37px; height: 37px; }
+  #modal .detail { padding: 16px clamp(14px,5vw,28px) 12px; }
+  #modal .detail .eyebrow { padding-bottom: 8px; }
+  .letter-clue,.postcard-back { padding: 18px 0; }
+  .letter-question { font-size: 24px; }
+  .letter-question-en,.postcard-person-en { font-size: 17px; margin-top: 2px; }
+  #modal .detail .detail-text { margin-top: 12px; font-size: 17px; }
+  .postcard-switch { min-height: 102px; padding: 7px 11px; }
+  .envelope-wax { width: 34px; height: 33px; font-size: 18px; }
+  .postcard-letterhead { margin-bottom: 12px; }
+  .postcard-note { font-size: 16px; }
+  #modal .detail-foot { margin-top: 12px; }
+  #modal .detail-foot button { min-height: 40px; }
+}

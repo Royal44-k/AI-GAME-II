@@ -1,0 +1,82 @@
+<!doctype html>
+<!-- From the project root: python -m http.server 4180 --bind 127.0.0.1
+     Open http://127.0.0.1:4180/tests/story-reel.browser.html in a foreground tab. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="../">
+<title>Filmstrip motion regression</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assets/story-reel.css">
+<section id="album">
+  <p id="count"></p>
+  <button id="prev-reel">Previous</button><button id="next-reel">Next</button>
+  <div id="reel" class="reel"></div>
+</section>
+<pre id="results" role="status">Sampling browser frames…</pre>
+<script type="module">
+import {createStoryReel} from './assets/story-reel.js';
+import {demoPhotos} from './photos.js';
+
+const album = document.querySelector('#album');
+const reel = document.querySelector('#reel');
+const film = createStoryReel(album);
+const play = document.querySelector('#play-reel');
+const nextFrame = () => new Promise(requestAnimationFrame);
+const results = document.querySelector('#results');
+
+function check(condition, message) {
+  if (!condition) throw new Error(message);
+}
+async function measure(duration) {
+  const card = reel.querySelector('[data-frame="1"]');
+  const initial = await nextFrame();
+  const samples = [[initial, card.getBoundingClientRect().x]];
+  while (samples.at(-1)[0] - initial < duration) {
+    const time = await nextFrame();
+    samples.push([time, card.getBoundingClientRect().x]);
+  }
+  return samples;
+}
+
+try {
+  film.render(demoPhotos);
+  await nextFrame();
+  await nextFrame();
+  if (play.dataset.playing === 'false') play.click();
+  const trace = await measure(1600);
+  for (const [i, [time,x]] of trace.entries()) {
+    if (!i) continue;
+    const [lastTime,lastX] = trace[i - 1];
+    const expected = (time - lastTime) * 24 / 1000;
+    check(Math.abs(lastX - x - expected) < .15, 'Discontinuous motion at frame ' + i);
+  }
+  play.click();
+  const stopped = await measure(300);
+  check(stopped.every(([,x]) => x === stopped[0][1]), 'Pause drifted');
+
+  const cards = reel.querySelectorAll('button[data-frame]');
+  cards[0].dispatchEvent(new KeyboardEvent('keydown',{key:'End',bubbles:true}));
+  const first = cards[0].getBoundingClientRect(), last = cards[cards.length-1].getBoundingClientRect();
+  const gap = parseFloat(getComputedStyle(reel).columnGap);
+  check(Math.abs(first.left - last.right - gap) < .15, 'End-to-start gap differs');
+  check(document.activeElement === cards[cards.length-1], 'End lost keyboard focus');
+
+  for (const size of [0,1,2,3,6,12]) {
+    film.render(demoPhotos.slice(0,size));
+    check(reel.querySelectorAll('button').length === size, 'Duplicate exposed photos at ' + size);
+    check(reel.querySelectorAll('[tabindex="0"]').length === Math.min(1,size), 'Invalid keyboard entry at ' + size);
+    check(play.disabled === (size < 2), 'Playback availability at ' + size);
+  }
+  const [start,x0] = trace[0], [end,x1] = trace.at(-1);
+  const rate = (1000 * (x0 - x1) / (end - start)).toFixed(3);
+  results.textContent = 'PASS · ' + trace.length + ' rendered frames · ' + rate +
+    ' CSS px/s\nPause, wrap spacing, keyboard focus, and 0–12 photos passed.';
+  results.dataset.status = 'pass';
+} catch (error) {
+  results.textContent = 'FAIL · ' + error.message;
+  results.dataset.status = 'fail';
+  throw error;
+}
+</script>
+</html>

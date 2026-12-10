@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172622"><title>掌心里的圣诞树 · Noël Archive</title>
+<link rel="icon" href="noel.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assets/album-motion.css">
+<link rel="stylesheet" href="assets/camera.css">
+<link rel="stylesheet" href="assets/gesture-gallery.css">
+<link rel="stylesheet" href="assets/hand-guide.css">
+<link rel="stylesheet" href="assets/postcard.css">
+<link rel="stylesheet" href="assets/projector.css">
+<link rel="stylesheet" href="assets/glass-edition.css">
+<link rel="stylesheet" href="assets/story-edition.css">
+<link rel="stylesheet" href="assets/story-reel.css">
+<link rel="stylesheet" href="assets/winter-hours.css">
+<link rel="stylesheet" href="assets/winter-sound.css">
+<link rel="stylesheet" href="assets/gift-maker.css">
+</head>
+<body data-theme="noel">
+<header class="masthead">
+  <a class="brand" href="#tree" aria-label="冬夜影集 · Noël Archive"><img src="noel.svg" alt=""><span lang="en">Noël Archive</span><small>冬夜影集</small></a>
+  <nav aria-label="主导航 · Navigation"><a href="#tree" class="navlink current">记忆之树 <small lang="en">The Tree</small></a><a href="#album" class="navlink">胶卷 <small lang="en">Film Roll</small></a><button id="demos" class="navlink">场景 <small lang="en">Scenes</small></button></nav>
+  <div class="header-tools"><div id="score-home"><button id="sound" type="button" aria-label="播放平安夜 · Play Silent Night" title="播放平安夜 · Play Silent Night" aria-pressed="false"><i class="carol-disc" aria-hidden="true"></i><span class="carol-label"><b>平安夜</b><em lang="en">Silent Night</em></span></button></div><span class="header-rule"></span><button class="import-btn" id="upload"><i data-icon="plus"></i><span>添一张</span> <small lang="en">Add photo</small></button></div>
+</header>
+<main>
+  <section class="stage" id="tree" aria-label="交互圣诞纪念树">
+    <div id="hour-wall" aria-hidden="true"></div>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="stage-copy">
+      <div id="cover-title">
+      <p class="story-dateline"><time datetime="12-24">12.24</time><span>江南 · 平安夜</span><i lang="en">Jiangnan, Christmas Eve</i></p>
+      <h1>掌心里的<span>圣诞树<i class="cover-seal" aria-hidden="true">冬藏</i></span></h1>
+      <p class="english-title" lang="en">The Christmas Tree in My Palm</p>
+      <div class="opening-lines"><p>那晚出门，我的大衣口袋里多了一颗橘子。<br>到家时，指尖还留着它的香气。</p><p lang="en">That evening, I found a tangerine in my coat pocket.<br>By midnight, I could still smell it on my fingers.</p></div>
+      </div>
+      <div id="hour-copy" hidden><p class="story-dateline"><time></time><span></span><i lang="en"></i></p><h2 aria-level="1"></h2><p class="hour-translation" lang="en"></p><div class="opening-lines"><p></p><p lang="en"></p></div></div>
+      <div class="actions">
+        <button id="read-story" class="primary"><span>展开这一夜</span><small lang="en">Begin the story</small><i data-icon="right"></i></button>
+        <button id="camera" aria-pressed="false" aria-describedby="camera-state" title="用摄像头与树互动 · Use hand gestures"><i data-icon="hand"></i><span>点缀此夜</span><small lang="en">Light the night</small></button>
+      </div>
+      <div class="camera-caption"><button id="guide" class="guide">指尖手记 <i lang="en">Gesture guide</i></button><span id="camera-state" role="status">镜头画面仅留在本机。 Camera stays local.</span> <button id="camera-help" hidden>镜头帮助 · Help</button></div>
+    </div>
+    <div class="tree-space">
+      <canvas id="tree-canvas" aria-label="可以拖动旋转的圣诞树，树上的照片可以点击。"></canvas>
+      <span id="hand-cursor" hidden></span>
+      <div id="hand-hud" hidden><canvas id="hand-silhouette" width="72" height="72" aria-hidden="true"></canvas><div><strong>指尖取景</strong><small></small></div><b aria-hidden="true"><i></i></b></div>
+    </div>
+    <figure id="camera-monitor" hidden><div id="camera-mirror"></div><figcaption><span id="camera-indicator"></span>指尖取景窗</figcaption><select id="camera-device" aria-label="选择摄像头" hidden></select></figure>
+    <div class="scene-switch" aria-label="场景选择"><div id="scene-dots"></div><span class="divider"></span><span id="scene-name">鎏金冬夜</span></div>
+    <div class="stage-tools"><button id="shake-globe" title="摇动玻璃球 · Shake the globe"><i data-icon="snow"></i>摇落星雪 <small lang="en">Shake</small></button><button id="expand" class="stage-icon" aria-label="展开照片 · Scatter" title="展开照片 · Scatter"><i data-icon="scatter"></i></button><button id="fullscreen" class="stage-icon" aria-label="沉浸全屏 · Full screen" title="沉浸全屏 · Full screen"><i data-icon="full"></i></button></div>
+  </section>
+  <section class="hours" id="hours" aria-labelledby="hours-label">
+    <div class="hours-caption"><h2 id="hours-label">循时寻信 <i lang="en">Hours of the night</i></h2><p id="clock-invite">拨到一个时刻，寻找树上的来信。<br><i lang="en">Pick a time to find its letter.</i></p><button id="clock-reset" hidden>↶ 回到封面 <i lang="en">Cover</i></button></div>
+    <div id="hour-stops" role="group" aria-label="平安夜的六个时刻 · Six moments on Christmas Eve"></div>
+    <button id="dial-letter" hidden>读这一封 ↗<i lang="en">Read letter</i></button>
+  </section>
+  <section class="album" id="album">
+    <div class="album-heading"><div class="roll-title"><h2>冬夜胶卷 <em lang="en">Winter on Film</em></h2><span id="count"></span></div><div class="album-control"><button id="project-album"><i data-icon="film"></i>冬夜放映 <small lang="en">Screening</small></button><button id="prev-reel" class="round" aria-label="上一格 · Previous frame"><i data-icon="left"></i></button><button id="next-reel" class="round" aria-label="下一格 · Next frame"><i data-icon="right"></i></button></div></div>
+    <div class="reel" id="reel"></div>
+  </section>
+  <section class="people-book" id="people" aria-labelledby="people-title">
+    <div class="people-heading"><h2 id="people-title">那晚遇见的人 <em lang="en">The people I remember</em></h2><span id="people-count" aria-live="polite"></span></div>
+    <div class="people-slips" id="people-slips"></div>
+    <div id="story-afterword" hidden><p>我把最后一小片橘皮夹进这卷底片的纸套。隔了许久，打开它，那晚又亮了起来。</p><p lang="en">I tucked the last curl of peel into the film sleeve. Much later, when I opened it, that whole evening came back.</p></div>
+  </section>
+  <section class="gift-invitation" aria-labelledby="gift-invite-title">
+    <div><h2 id="gift-invite-title">把这棵树寄给你 <em lang="en">A tree for you</em></h2><p>选几张相片，留一封亲笔信。对方拆开时，雪也会落下来。</p></div>
+    <button id="make-gift" class="primary">封一份礼物 <small lang="en">Make a gift</small> ↗</button>
+  </section>
+</main>
+<footer><span lang="en">Noël Archive</span><button id="motion-notes">创作手记 <i lang="en">Studio notes</i> ↗</button></footer>
+<dialog id="modal"><div id="modal-content"></div><button id="close" class="round modal-close" aria-label="关闭"><i data-icon="x"></i></button></dialog>
+<dialog id="camera-dialog" aria-labelledby="camera-title" aria-describedby="camera-reason">
+  <button id="camera-dismiss" class="round modal-close" aria-label="关闭镜头帮助"><i data-icon="x"></i></button>
+  <p class="eyebrow dark">CAMERA OBSCURA</p><h2 id="camera-title" class="dialog-title">镜头来信</h2>
+  <p id="camera-reason"></p><p id="camera-advice" class="dialog-copy"></p>
+  <div class="camera-recovery-actions"><button id="camera-retry" class="primary">再邀星光</button><a id="camera-edge" hidden>在 Edge 中打开 ↗</a></div>
+  <div id="camera-other"><p class="dialog-copy">也可把相册地址粘贴到 Chrome 或 Edge，或双击项目中的「启动相册.cmd」。</p>
+    <div class="camera-address"><input id="camera-url" aria-label="相册地址" readonly><button id="camera-copy">复制地址</button></div>
+  </div>
+</dialog>
+<input id="files" type="file" accept="image/*" multiple hidden><div id="toast" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body></html>

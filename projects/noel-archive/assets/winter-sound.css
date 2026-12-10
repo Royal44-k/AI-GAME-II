@@ -1,0 +1,51 @@
+#sound {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:40px;padding:3px 6px;border:0;border-radius:4px;
+  color:#e7c992;background:transparent;text-align:left;white-space:nowrap;cursor:pointer;
+}
+#sound:focus-visible {outline:2px solid #efd29e;outline-offset:3px}
+#sound:hover .carol-disc {border-color:#ffe0a2}
+#sound .carol-disc {
+  position:relative;display:grid;place-items:center;flex:none;width:29px;height:29px;
+  border:1px solid #bb9c6c;border-radius:50%;
+  background:repeating-radial-gradient(circle,#25342c 0 2px,#7e7055 2.4px 2.9px,#25342c 3.2px 4.5px);
+}
+.carol-disc::before {content:'';position:absolute;inset:2px;border-radius:50%;border:1.5px solid transparent;border-top-color:#e4c18b;transform:rotate(-30deg)}
+.carol-disc::after {content:'';position:relative;width:0;height:0;margin-left:2px;border-left:7px solid #f9ddb0;border-top:4px solid transparent;border-bottom:4px solid transparent;filter:drop-shadow(0 0 2px #17231d)}
+#sound[aria-pressed=true] .carol-disc::before {animation:turn-record 3.8s linear infinite}
+#sound[aria-pressed=true] .carol-disc::after {width:8px;height:9px;margin:0;border:0;border-inline:2px solid #ffe5ba;box-sizing:border-box}
+#sound .carol-label {display:grid;gap:2px;letter-spacing:normal;color:inherit;margin:0}
+#sound .carol-label b {font:normal 14px/1.1 var(--display-cn);letter-spacing:.1em}
+#sound .carol-label em {font:italic 13px/1 var(--serif);color:#e1cfae}
+#sound[aria-busy=true] .carol-disc {opacity:.65}
+#sound[data-state=error] .carol-label b::after {content:' ↻'}
+@keyframes turn-record {to{transform:rotate(330deg)}}
+.masthead .header-tools {gap:clamp(6px,1vw,15px)}
+@media(min-width:651px) and (max-width:1100px){
+  .masthead{gap:12px;padding-inline:3%}
+  .masthead nav{gap:16px}
+  .masthead .brand small{display:none}
+}
+@media(min-width:651px) and (max-width:830px){
+  .masthead .navlink small,.masthead .import-btn small{display:none}
+}
+.print-register:has(#sound){align-items:center}
+.print-register #sound {margin-left:auto;border-left:1px solid #a692745e;border-radius:0;padding-left:10px}
+.projector-header #score-projector{margin-left:auto}
+@media(max-width:650px){
+  #sound .carol-label em{display:none}
+  #sound{padding-inline:1px;gap:5px}
+  #score-home #sound .carol-label b{font-size:12px}
+  #score-home #sound .carol-disc{width:24px;height:24px}
+  .projector-header:has(#sound){flex-wrap:wrap;gap:5px 8px}
+  .projector-header #sound .carol-disc{width:22px;height:22px}
+  .projector-header #sound .carol-label b{font-size:12px}
+  .print-register #sound{min-height:31px}
+}
+@media(max-width:370px){
+  .masthead .brand span {font-size:19px}
+  .masthead .import-btn{padding-inline:5px}
+  .masthead{gap:4px}
+  .header-tools{gap:3px}
+}
+@media(prefers-reduced-motion:reduce){#sound[aria-pressed=true] .carol-disc::before{animation:none}}

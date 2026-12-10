@@ -1,0 +1,107 @@
+/* Three materials carry through the album: lamp brass, dark lacquer and warm fibre paper. */
+.stage { --foil:#e5bf87; --sill:#213630; }
+[hidden]{display:none!important}
+body[data-theme=frost] .stage{--foil:#c2dbe1;--sill:#253a44}
+body[data-theme=ribbon] .stage{--foil:#f1b7a9;--sill:#412b32}
+.masthead {background:#112320}
+.masthead .navlink.current{color:#f2d3a3}
+#scene-name i{font:italic 1.05em var(--serif);margin-left:5px}
+.stage h1{letter-spacing:.075em}
+.cover-seal{display:inline-block;margin-left:.5em;vertical-align:middle;writing-mode:vertical-rl;font:normal clamp(13px,1.1vw,19px)/1.08 var(--cn);letter-spacing:.08em;color:#ffdfbf;background:#844331;border:3px double #daa784;padding:.17em .06em;transform:rotate(3deg)}
+#hour-wall{position:absolute;inset:0;pointer-events:none;overflow:hidden;background:transparent}
+#hour-wall img{width:100%;height:100%;object-fit:cover;object-position:center 48%;animation:hour-print .62s ease-out both}
+.reading-hour #hour-wall::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#101b18ef 2%,#18201bd1 30%,#1c222078 56%,#13221ee0 100%),linear-gradient(0deg,#101b19b3,transparent 55%)}
+@keyframes hour-print{from{opacity:0;filter:sepia(.45)}to{opacity:1;filter:sepia(0)}}
+.reading-hour .stage-copy{isolation:isolate}
+#hour-copy h2{font:400 clamp(39px,4.55vw,75px)/1.2 var(--display-cn);letter-spacing:.025em;color:#f7edda;margin:19px 0 3px;text-wrap:balance}
+.hour-translation{font:italic clamp(23px,2.6vw,42px)/1.14 var(--serif);color:var(--foil)}
+#hour-copy .story-dateline time{font:italic 24px/1.3 var(--serif);border:0;color:var(--foil)}
+#hour-copy .opening-lines{padding-left:14px;border-left:1px solid var(--foil)}
+.hours{background:#1b2e29;color:#f0dec4;display:grid;grid-template-columns:minmax(175px,1fr) minmax(300px,3.3fr) minmax(35px,.5fr);align-items:center;gap:clamp(12px,3vw,52px);padding:16px 5% 17px;border-bottom:3px double #6e7460}
+.hours-caption h2{font:400 21px/1.2 var(--display-cn);letter-spacing:.06em;margin:0 0 5px}
+.hours-caption h2 i{display:inline-block;font:italic 15px/1 var(--serif);letter-spacing:0;color:#d9b98a}
+.hours-caption p,.hours-caption button{color:#d9d6c7;font:12px/1.4 var(--sans);margin:0;padding:0;text-align:left}
+.hours-caption p i,.hours-caption button i,.hours #dial-letter i{font:italic 14px/1.25 var(--serif)}
+.hours-caption button{text-decoration:underline;text-underline-offset:4px;min-height:28px}
+#hour-stops{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:start;min-width:0}
+#hour-stops::before{content:"";position:absolute;top:13px;left:8.333%;right:8.333%;height:6px;border-top:1px solid #ab9777;background:repeating-linear-gradient(90deg,transparent 0 8px,#a6997466 8px 9px)}
+.hour-stop{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;color:#e8dac4;padding:2px;border-radius:0;line-height:1;touch-action:manipulation}
+.dial-pin{position:relative;display:grid;place-items:center;width:20px;height:23px}
+.dial-pin::after{content:"";width:7px;height:7px;border-radius:50%;background:#243932;border:1px solid #cfbb93;transition:transform .18s,background .18s}
+.hour-stop:hover .dial-pin::after,.hour-stop:focus-visible .dial-pin::after{background:#dec296;transform:scale(1.3)}
+.hour-stop[aria-pressed=true] .dial-pin::after{width:10px;height:10px;background:#e1a879;border:2px solid #26352d;outline:1px solid #e6bd8f;box-shadow:0 0 10px #e4ad7338}
+.hour-stop time{font:17px/1 Georgia,serif;font-variant-numeric:tabular-nums}
+.hour-stop .stop-place{margin-top:5px;color:#c3c5b9;font:12px/1.2 var(--display-cn);letter-spacing:.08em}
+.hour-stop[aria-pressed=true] time{color:#ffd49c}
+.hours #dial-letter{padding:3px 0;text-align:left;color:#f4d7a8;font-size:13px;line-height:1.15;justify-self:end;border-bottom:1px solid #a78a60}
+.hours #dial-letter i{display:block;white-space:nowrap}
+.hours :focus-visible,.people-book :focus-visible{outline:2px solid #c28b51;outline-offset:3px}
+.people-book{padding:40px 5% 42px;background:linear-gradient(110deg,#eae0c9,#f4eddd 45%,#eae1ce)}
+.people-heading{margin-bottom:22px}
+.people-slips{border:0;gap:clamp(12px,2.6vw,42px)}
+.person-slip,.person-slip+.person-slip{position:relative;display:block;border:0;padding:0;min-width:0;color:#3c3329;background:transparent}
+.slip-print{display:block;position:relative;aspect-ratio:2.7;border:5px solid #fffae9;outline:1px solid #bcaa8b;box-shadow:1px 4px 7px #47351d29;overflow:hidden}
+.slip-print img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 64%;transform:scale(1.14);transition:filter .42s,transform .55s;filter:sepia(.55) saturate(.65) brightness(.84)}
+.person-slip:nth-child(2) img{object-position:center 51%}
+.person-slip:nth-child(3) img{object-position:center 50%}
+.person-slip:hover img,.person-slip:focus-visible img,.person-slip.identified img{filter:sepia(.1) saturate(.97);transform:scale(1)}
+.slip-print .wax{position:absolute;bottom:8px;left:9px;width:30px;height:33px;font-size:19px;background:#ede5cedb;color:#633f2f;border-color:#925f41}
+.identified .slip-print .wax{background:#883f31;color:#fff3d5;border-color:#d8aa7e}
+.slip-copy{padding:11px 20px 10px 1px;border-bottom:1px solid #bcae91}
+.slip-copy time{letter-spacing:.12em}
+.slip-arrow{position:absolute;bottom:15px;right:3px}
+#story-afterword:not([hidden]){padding:18px 0 4px;border-top:2px solid #a85e49}
+@media(max-width:950px){
+  .hours{grid-template-columns:minmax(144px,.8fr) minmax(0,2fr) auto;gap:12px;padding-inline:4%}
+  .hours-caption h2 i{display:block;margin-top:4px}
+}
+@media(max-width:650px){
+  .masthead{display:grid;grid-template-columns:1fr auto auto;gap:12px}
+  .masthead nav{min-width:auto}
+  .masthead .navlink,.masthead .import-btn{white-space:nowrap}
+  .masthead .import-btn{min-height:36px;padding:4px 8px}
+  .masthead .navlink small,.masthead .import-btn small{display:none}
+  .stage-copy .actions #read-story,.stage-copy .actions #camera{display:grid;grid-template-columns:auto 1fr;align-content:center;justify-items:start;gap:0 7px;min-height:44px;padding:3px 10px}
+  .stage-copy .actions #read-story svg,.stage-copy .actions #camera svg{grid-column:1;grid-row:1/3;align-self:center}
+  .stage-copy .actions #read-story span,.stage-copy .actions #camera span{grid-column:2;grid-row:1}
+  .stage-copy .actions #read-story small,.stage-copy .actions #camera small{grid-column:2;grid-row:2}
+  .stage-copy .actions{align-items:stretch}
+  .cover-seal{font-size:10px;border-width:2px;letter-spacing:0}
+  .reading-hour #hour-wall::after{background:linear-gradient(180deg,#121e1cec 2%,#1d2822af 35%,#19262087 65%,#12201ac9)}
+  #hour-copy h2{font-size:clamp(32px,9vw,50px);margin:9px 0 4px}
+  #hour-copy .story-dateline time{font-size:19px}
+  .hour-translation{font-size:23px}
+  .hours{grid-template-columns:1fr auto;gap:5px 8px;padding:10px 4% 12px}
+  .hours-caption{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:9px}
+  .hours-caption h2{font-size:16px;margin:0}
+  .hours-caption h2 i{font-size:12px;margin-top:1px}
+  .hours-caption p,.hours-caption button{font-size:10px;text-align:right}
+  .hours-caption p i,.hours-caption button i{font-size:12px}
+  #hour-stops{grid-column:1/-1}
+  .hour-stop time{font-size:14px}
+  .hour-stop .stop-place{font-size:11px}
+  .hours.has-hour .hours-caption{grid-column:1}
+  .hours #dial-letter{grid-column:2;grid-row:1;padding:3px 6px;font-size:12px}
+  .hours #dial-letter i{font-size:12px}
+  .people-book{padding:24px 5%}
+  .people-heading{margin-bottom:14px}
+  .people-slips{grid-template-columns:1fr;gap:12px}
+  .person-slip,.person-slip+.person-slip{display:grid;grid-template-columns:36% minmax(0,1fr) 12px;align-items:center;gap:12px;padding:0 0 10px;border-bottom:1px solid #bcae91}
+  .slip-print{aspect-ratio:1.5;border-width:3px}
+  .slip-print .wax{bottom:3px;left:3px;width:22px;height:24px;font-size:14px}
+  .slip-copy{padding:0;border:0}
+  .slip-copy strong{font-size:17px}
+  .slip-copy i{font-size:14px}
+  .slip-arrow{position:static}
+}
+@media(prefers-reduced-motion:reduce){
+  #hour-wall img{animation:none}
+  .slip-print img,.dial-pin::after{transition:none}
+}
+@media(max-width:410px){
+  #scene-name i{display:block;margin-left:0}
+  .scene-switch{max-width:49%;gap:3px}
+  .stage-tools #shake-globe small{display:none}
+  .stage-tools .stage-icon{width:30px;height:30px}
+  .masthead{gap:7px}
+}

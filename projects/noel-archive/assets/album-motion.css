@@ -1,0 +1,82 @@
+.flying-print {
+  position: fixed;
+  z-index: 25;
+  display: block;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  border-style: solid;
+  border-color: #fdfaf1;
+  border-width: 0;
+  box-shadow: 0 8px 25px #0a160f36;
+  pointer-events: none;
+}
+
+.photo-wrap {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+}
+
+.photo-wrap .departing-print {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.modal-photo.print-arriving {
+  overflow: visible;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.modal-photo.print-arriving .photo-wrap {
+  visibility: hidden;
+}
+
+.modal-photo.print-arriving .detail,
+.modal-photo.print-arriving .modal-close {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .modal-photo .detail { transition: opacity 180ms ease-out; }
+  .modal-photo.print-arriving .detail { transition: none; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .reel {
+    padding-top: 9px;
+    margin-top: -8px;
+  }
+  .photo-card {
+    transition: transform 320ms ease-out, box-shadow 250ms ease, background 150ms ease;
+  }
+  .photo-card.paper-tilt {
+    transform: perspective(560px) translateY(-2px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+    box-shadow: 0 5px 11px #392e1e29;
+    transition-duration: 110ms;
+  }
+  .photo-card.paper-tilt img {
+    transform: scale(1.055) translate(var(--image-x), var(--image-y));
+    transition-duration: 120ms;
+  }
+  .thumb::before {
+    content: '';
+    z-index: 1;
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at var(--shine-x) var(--shine-y), #ffedc34a, transparent 58%);
+    mix-blend-mode: screen;
+    transition: opacity 210ms;
+  }
+  .paper-tilt .thumb::before { opacity: 1; }
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .reel .photo-card:hover img { transform: none; }
+}

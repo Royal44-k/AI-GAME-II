@@ -1,0 +1,82 @@
+.photo-loupe-button {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 3px 12px;
+  border: 1px solid #e8dfc68f;
+  border-radius: 20px;
+  background: #10221ee3;
+  color: #f9efd9;
+  font: 12px/1.4 var(--sans);
+  letter-spacing: .5px;
+  box-shadow: 0 2px 8px #0003;
+}
+.photo-loupe-icon {
+  width: 11px;
+  height: 11px;
+  position: relative;
+  border: 1.4px solid currentColor;
+  border-radius: 50%;
+  margin: -2px 2px 0 0;
+}
+.photo-loupe-icon::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 6px;
+  height: 1.5px;
+  background: currentColor;
+  transform-origin: left;
+  transform: rotate(45deg);
+}
+.photo-loupe-button[aria-pressed=true] { color: #1e2c23; background: #f0e2bf; }
+.photo-loupe-glass {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: #202a22;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+.photo-loupe-detail {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  max-height: none;
+  pointer-events: none;
+}
+.photo-loupe-map {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  overflow: hidden;
+  border-radius: 1px;
+  box-shadow: 0 0 0 1px #f4e6c6ab, 0 2px 8px #0004;
+  pointer-events: none;
+}
+.photo-loupe-map img { display: block; width: 100%; height: 100%; }
+.photo-loupe-map i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 1.5px solid #fff2cc;
+  box-shadow: 0 0 0 90px #05110baa;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .photo-loupe-glass:not([hidden]) { animation: photo-loupe-light 175ms ease-out; }
+  .photo-loupe-detail, .photo-loupe-map i { transition: transform 90ms linear; }
+  @keyframes photo-loupe-light { from { opacity: 0; } to { opacity: 1; } }
+}
+@media (pointer: coarse) {
+  .photo-loupe-button { min-height: 40px; }
+  .photo-loupe-glass { cursor: grab; }
+}

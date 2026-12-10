@@ -1,0 +1,27 @@
+.gift-invitation { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:24px 5% 29px; background:#e9dfc9; border-block:1px solid #c8bda2; color:#2f3c33 }
+.gift-invitation h2 { font:normal clamp(23px,3vw,33px)/1.4 var(--cn); margin:0 }
+.gift-invitation h2 em { font:italic 19px Georgia,serif; color:#71664f; padding-left:8px; white-space:nowrap }
+.gift-invitation p { margin:6px 0 0; font:14px/1.65 var(--cn) }
+.gift-invitation .primary,.gift-maker .primary { color:#fff6e3; background:#254638; border:1px solid #244737; padding:12px 18px; border-radius:3px; flex:none }
+.gift-invitation small { font:italic 13px Georgia,serif }
+.gift-maker { display:grid; gap:14px }
+.gift-maker .dialog-title { margin:0; font-size:26px }
+.gift-maker .dialog-title i { display:block; font:italic 17px Georgia,serif; color:#746246; letter-spacing:0 }
+.gift-maker p,.gift-maker legend { margin:0; font:13px/1.55 var(--sans); color:#534f3d }
+.gift-maker fieldset { margin:0; padding:0; border:0 }
+.gift-maker legend { margin-bottom:8px }
+.gift-choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; max-height:218px; overflow:auto; padding:3px }
+.gift-choices label { position:relative; cursor:pointer; padding:3px; display:grid; gap:4px; background:#fdf8ed; border:1px solid #cbc2ad; color:#494637; border-radius:2px }
+.gift-choices label:has(input:checked) { border-color:#365b45; box-shadow:inset 0 0 0 1px #365b45 }
+.gift-choices input { position:absolute; top:6px; left:6px; width:17px; height:17px; margin:0; accent-color:#28533c }
+.gift-choices img { width:100%; height:58px; object-fit:cover }
+.gift-choices span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px }
+.gift-fields { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+.gift-fields label { font-size:12px; color:#514d3d; display:grid; gap:5px }
+.gift-fields .wide { grid-column:1/-1 }
+.gift-fields input,.gift-fields textarea { width:100%; min-width:0; padding:8px 10px; font:14px/1.55 var(--sans); background:#fffaf0; color:#292f25; border:1px solid #b9b19e; border-radius:2px }
+.gift-fields textarea { resize:vertical; min-height:68px }
+.gift-maker .primary { justify-self:start }
+.gift-maker .primary:disabled { opacity:.55; cursor:default }
+.gift-maker [role=status] { color:#31553f; font-size:13px }
+@media(max-width:600px){.gift-invitation{flex-wrap:wrap;gap:12px}.gift-invitation h2 em{font-size:15px}.gift-fields{gap:7px}.gift-maker{gap:12px}}
