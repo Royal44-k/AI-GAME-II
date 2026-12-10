@@ -1,5 +1,6 @@
 // The stereo performance is bundled so music never depends on a streaming service.
 const recording = new URL('./music/silent-night.mp3', import.meta.url);
+const webRecording = new URL('./music/silent-night-web.mp3', import.meta.url);
 const accents = {
   open:[74,78,81], gather:[76,69,62], scene:[69,76], snow:[85,81,78,74]
 };
@@ -98,7 +99,7 @@ export function musicBox(onState = () => {}) {
       const resume = context && context.state !== 'running' ? context.resume() : null;
       if (location.protocol === 'https:' && !downloadedRecording) {
         // Fetch once so playback does not depend on a static host's media range handling.
-        const [response] = await Promise.all([fetch(recording, {signal:AbortSignal.timeout(60000)}), resume]);
+        const [response] = await Promise.all([fetch(webRecording, {signal:AbortSignal.timeout(30000)}), resume]);
         if (!response.ok) throw new Error('The score could not be loaded');
         const bytes = await response.arrayBuffer();
         if (request !== serial) return;
