@@ -8,6 +8,7 @@ const hourNotes=[[81],[83],[81],[78],[81],[83]];
 
 export function musicBox(onState = () => {}) {
   let audio, context, master;
+  let downloadedRecording;
   let state = 'paused', reading = false, pendingStop = null, serial = 0;
   let lastAccent = -Infinity;
 
@@ -39,7 +40,7 @@ export function musicBox(onState = () => {}) {
     audio = new Audio();
     audio.preload = 'none';
     audio.loop = true;
-    audio.src = recording.href;
+    if (location.protocol !== 'https:') audio.src = recording.href;
     audio.addEventListener('play', () => {
       if (context?.state === 'suspended') context.resume().catch(() => { if (!audio.paused) failed(); });
     });
@@ -80,18 +81,34 @@ export function musicBox(onState = () => {}) {
         try { navigator.mediaSession.setActionHandler(action,handler); } catch { /* Optional OS controls. */ }
       }
     }
-    window.addEventListener('pagehide', () => { serial++; clearFade(); audio.pause(); });
+    window.addEventListener('pagehide', event => {
+      serial++;
+      clearFade();
+      audio.pause();
+      if (!event.persisted && downloadedRecording) URL.revokeObjectURL(downloadedRecording);
+    });
   }
 
   async function start() {
     const request = ++serial;
     clearFade();
     if (!audio) configure();
-    if (audio.error) audio.load();
     volume(listeningLevel(), .24);
     try {
-      // Start both on the originating user activation, before either promise settles.
-      await Promise.all([audio.play(), context && context.state !== 'running' ? context.resume() : null]);
+      const resume = context && context.state !== 'running' ? context.resume() : null;
+      if (location.protocol === 'https:' && !downloadedRecording) {
+        // Fetch once so playback does not depend on a static host's media range handling.
+        const [response] = await Promise.all([fetch(recording, {signal:AbortSignal.timeout(60000)}), resume]);
+        if (!response.ok) throw new Error('The score could not be loaded');
+        const bytes = await response.arrayBuffer();
+        if (request !== serial) return;
+        downloadedRecording = URL.createObjectURL(new Blob([bytes], {type:'audio/mpeg'}));
+        audio.src = downloadedRecording;
+        await audio.play();
+      } else {
+        if (audio.error) audio.load();
+        await Promise.all([audio.play(), resume]);
+      }
     } catch (error) {
       if (request !== serial) return;
       failed();
