@@ -1,0 +1,29 @@
+天亮以前 · 人物模型素材署名
+Character asset credits
+
+The original MakeHuman Community HM08 base mesh, default skeletal hierarchy and vertex
+weights, as well as the MakeHuman system assets identified below, are distributed
+under Creative Commons CC0 1.0 Universal. The MPFB2 targets used below are distributed
+under CC0 as assets. No MakeHuman or MPFB application code is embedded.
+
+Attribution and sources
+- MakeHuman community. The base mesh and rig credit Data Collection AB, Joel Palmius and
+  Jonas Hauquier in their source metadata.
+  Base mesh: https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/3dobjs/base.obj
+  Skeleton and weights: https://github.com/makehumancommunity/makehuman/tree/master/makehuman/data/rigs
+  Asset license: https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.ASSETS.md
+  License explanation: https://www.makehumancommunity.org/about/license.html
+- MakeHuman community and MPFB2 contributors. Macro targets asian-female-old and
+  asian-male-young. https://github.com/makehumancommunity/mpfb2/tree/master/src/mpfb/data/targets/macrodetails
+  Bundled asset terms: https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.md
+- MakeHuman system assets, CC0 collection. Clothing: female_casualsuit01,
+  male_worksuit01 and shoes01. Hair: ponytail01 and short04. Eyes: low-poly and
+  brown_eye. Brows: eyebrow001. Skins: old_asian_female and middleage_asian_male.
+  Catalogue and licensing: https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html
+  Source archive: https://files2.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
+- CC0 legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+Project transformations include body shaping, fitting wardrobe at the shaped
+vertices, an original fitted railway work vest, hidden-body removal, textile and skin color work,
+skin surface maps derived from the credited diffuse maps, reduced weighted skeletal
+hierarchies, local mesh and texture encoding, and original gesture and movement animation.

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111715">
+  <title>去南边的车 · 天亮以前</title>
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="ui.css">
+  <script defer src="ui-controls.js"></script>
+  <script defer src="vendor/three.min.js"></script>
+  <script defer src="surfaces.js"></script>
+  <script defer src="actors-textures.js"></script>
+  <script defer src="actors.js"></script>
+  <script defer src="viewmodel.js"></script>
+  <script defer src="combat.js"></script>
+  <script defer src="boot.js"></script>
+</head>
+<body>
+  <main id="game">
+    <canvas id="view" tabindex="-1" aria-label="第一人称游戏场景"></canvas>
+    <section id="menu" class="opening" aria-labelledby="filmTitle">
+      <header class="masthead">
+        <div class="wordmark"><i class="dawn-mark" aria-hidden="true"></i>天亮以前</div>
+        <div class="utility">
+          <button type="button" class="utility-button" id="sound" aria-label="切换游戏声音" aria-pressed="true">声音 · 开</button>
+          <button type="button" class="utility-button" id="help">操作</button>
+          <button type="button" class="utility-button" data-options>设置</button>
+        </div>
+      </header>
+      <div class="opening-content">
+        <span class="setting">汉营站 · 06:12</span>
+        <h1 id="filmTitle">去南边的车</h1>
+        <p class="logline">明早要在釜山报到。妈坚持送到车窗边，隔着玻璃指了指你书包的侧袋。</p>
+        <div class="start-options">
+          <button type="button" id="fullStart" class="primary start-button" disabled><i class="play-icon" aria-hidden="true"></i><span id="fullStartLabel">正在载入…</span></button>
+          <button type="button" id="start" class="quiet" disabled>窗口开始</button>
+          <button type="button" id="continueGame" class="quiet" hidden>从检查点继续</button>
+        </div>
+      </div>
+      <footer class="chapter-dock">
+        <span class="dock-label" id="chaptersLabel">章节</span>
+        <nav class="chapter-selector" aria-labelledby="chaptersLabel">
+          <a href="?chapter=rail" data-chapter="rail"><span>列车</span><strong>去南边的车</strong></a>
+          <a href="?chapter=palace" data-chapter="palace"><span>古朝鲜</span><strong>回春</strong></a>
+          <a href="?chapter=school" data-chapter="school"><span>校园</span><strong>下课铃</strong></a>
+        </nav>
+      </footer>
+    </section>
+    <div id="hud" hidden>
+      <div class="mission">
+        <span id="location" class="location">车辆基地</span>
+        <span id="objective" class="objective"></span>
+      </div>
+      <div class="hud-tools">
+        <button type="button" id="pause" class="pause-button" aria-label="暂停游戏" title="暂停 · Esc"><i aria-hidden="true"></i><i aria-hidden="true"></i><span>暂停</span></button>
+        <button type="button" data-screen class="hud-screen" aria-label="进入全屏" title="全屏 · Alt + Enter"><i aria-hidden="true"></i></button>
+        <button type="button" id="noteButton" aria-label="查看或收起物证" hidden>物证</button>
+      </div>
+      <div id="crosshair" class="crosshair" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+      <div id="prompt" class="action-prompt" hidden></div>
+      <div id="subtitle" class="subtitle" role="status" hidden></div>
+      <div class="vitals">
+        <span class="health-icon" aria-hidden="true">+</span>
+        <div><small>生命</small><strong id="health">100</strong></div>
+      </div>
+      <div class="ammunition"><small>弹药</small><strong id="ammo">18 / 36</strong></div>
+      <div id="touchControls">
+        <div id="lookPad" aria-label="滑动以环顾"></div>
+        <div id="movePad" aria-label="移动摇杆"><div id="stick"></div></div>
+        <div class="touch-utils"><button type="button" id="touchHint">提示</button><button type="button" id="touchLight">照明</button></div>
+        <div class="touch-actions">
+          <button id="touchReload" type="button">换弹</button>
+          <button id="touchUse" type="button">交互</button>
+          <button id="touchFire" type="button">射击</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="helpPanel" class="overlay" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+      <div class="dialog">
+        <header class="modal-head"><span class="dialog-kicker">天亮以前</span><h2 id="helpTitle">操作</h2></header>
+        <dl class="bindings desktop-only">
+          <div><dt>移动 / 环顾</dt><dd><kbd>WASD</kbd> / 鼠标或拖动</dd></div>
+          <div><dt>键盘转向 / 回头</dt><dd><kbd>←</kbd><kbd>→</kbd> / <kbd>Q</kbd></dd></div>
+          <div><dt>调查与拾取</dt><dd><kbd>E</kbd></dd></div>
+          <div><dt>查看 / 收起物证</dt><dd><kbd>I</kbd></dd></div>
+          <div><dt>射击 / 举枪</dt><dd>左键 / 按住右键</dd></div>
+          <div><dt>换弹</dt><dd><kbd>R</kbd></dd></div>
+          <div><dt>照明 / 提示</dt><dd><kbd>L</kbd> / <kbd>H</kbd></dd></div>
+          <div><dt>暂停 / 全屏</dt><dd><kbd>Esc</kbd> / <kbd>Alt</kbd> + <kbd>Enter</kbd></dd></div>
+        </dl>
+        <dl class="bindings touch-only">
+          <div><dt>移动 / 环顾</dt><dd>左手摇杆 / 右手滑动</dd></div>
+          <div><dt>调查与拾取</dt><dd>点右下角「交互」</dd></div>
+          <div><dt>查看 / 收起物证</dt><dd>点左上角「物证」</dd></div>
+          <div><dt>射击 / 换弹</dt><dd>点对应按钮</dd></div>
+          <div><dt>照明 / 提示</dt><dd>点摇杆上方按钮</dd></div>
+          <div><dt>暂停 / 全屏</dt><dd>点左上角图标</dd></div>
+        </dl>
+        <dl class="bindings pad-only" id="padBindings">
+          <div><dt>移动 / 环顾</dt><dd>左摇杆 / 右摇杆</dd></div>
+          <div><dt>调查与拾取 / 换弹</dt><dd><kbd>A</kbd> / <kbd>X</kbd></dd></div>
+          <div><dt>查看 / 收起物证</dt><dd>十字键下</dd></div>
+          <div><dt>射击 / 举枪</dt><dd><kbd>RT</kbd> / 按住 <kbd>LT</kbd></dd></div>
+          <div><dt>回头 / 照明</dt><dd><kbd>B</kbd> / <kbd>Y</kbd></dd></div>
+          <div><dt>提示 / 暂停</dt><dd>十字键上 / 菜单键</dd></div>
+        </dl>
+        <button type="button" id="helpClose" class="primary">返回</button>
+      </div>
+    </section>
+    <section id="pausePanel" class="overlay" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
+      <div class="dialog">
+        <header class="modal-head"><span class="dialog-kicker">天亮以前</span><h2 id="pauseTitle">暂停</h2></header>
+        <div class="dialog-actions">
+          <button type="button" id="resume" class="primary"><i class="play-icon" aria-hidden="true"></i>继续游戏</button>
+          <button type="button" data-options class="secondary">设置</button>
+          <button type="button" data-screen class="secondary">进入全屏</button>
+          <button type="button" id="pauseRestart" class="secondary">重新开始</button>
+          <button type="button" id="pauseHome" class="quiet">返回片头</button>
+        </div>
+        <details class="notes"><summary>刚才的线索</summary><ol id="notes"></ol></details>
+      </div>
+    </section>
+    <section id="optionsPanel" class="overlay" role="dialog" aria-modal="true" aria-labelledby="optionsTitle" hidden>
+      <div class="dialog">
+        <header class="modal-head"><span class="dialog-kicker">天亮以前</span><h2 id="optionsTitle">设置</h2></header>
+        <fieldset class="option-set"><legend>镜头与字幕</legend>
+          <label class="setting-row" for="sensitivity"><span>视角灵敏度</span><input id="sensitivity" type="range" min="0.5" max="1.8" step="0.05" value="1"><output id="sensValue" for="sensitivity">1.00×</output></label>
+          <label class="setting-row" for="reducedMotion"><span>减弱镜头晃动</span><input id="reducedMotion" type="checkbox"></label>
+          <label class="setting-row" for="largeSubtitles"><span>大号字幕</span><input id="largeSubtitles" type="checkbox"></label>
+          <label class="setting-row" for="navigation"><span>自动路线提示</span><input id="navigation" type="checkbox"></label>
+        </fieldset>
+        <fieldset class="option-set mix"><legend>声音</legend>
+          <label class="setting-row"><span>配乐</span><input type="range" min="0" max="100" value="100" data-mix="music"><output>100</output></label>
+          <label class="setting-row"><span>人声</span><input type="range" min="0" max="100" value="100" data-mix="voice"><output>100</output></label>
+          <label class="setting-row"><span>音效</span><input type="range" min="0" max="100" value="100" data-mix="effects"><output>100</output></label>
+        </fieldset>
+        <button type="button" id="optionsClose" class="primary">返回</button>
+      </div>
+    </section>
+    <output id="systemNotice" role="status" hidden></output>
+    <section id="resultPanel" class="overlay result-overlay" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden>
+      <div class="dialog result-dialog">
+        <header class="modal-head"><span class="dialog-kicker">天亮以前</span><h2 id="resultTitle">去南边的车</h2></header>
+        <p id="resultText" class="result-text"></p>
+        <div class="dialog-actions">
+          <a id="nextChapter" class="chapter-next" hidden>进入下一篇</a>
+          <button type="button" id="retry" class="primary" hidden>从检查点继续</button>
+          <button type="button" id="restart" class="secondary">从头开始</button>
+          <button type="button" id="resultHome" class="quiet">返回片头</button>
+        </div>
+      </div>
+    </section>
+    <noscript>请启用浏览器的 JavaScript，再打开游戏。</noscript>
+  </main>
+</body>
+</html>
+

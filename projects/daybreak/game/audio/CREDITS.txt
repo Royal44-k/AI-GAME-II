@@ -1,0 +1,58 @@
+天亮以前 · 声音与配乐署名
+
+《去南边的车》《回春》《下课铃》原创配乐与编排：天亮以前项目组。
+
+现场及拟音素材
+
+Kenney — Impact Sounds / RPG Audio. CC0 1.0.
+https://kenney.nl/assets/impact-sounds
+https://kenney.nl/assets/rpg-audio
+Selected concrete/wood/grass/carpet footfalls, glass/tin/wood/plank/metal/punch/soft/plate/bell impacts, door, latch, creak, cloth, leather, paper and handheld prop recordings. Trimmed, level-matched and encoded for playback.
+
+Gunshot Sounds. © 2009 Vincent Sevedge (Tabasco). Original archive supplied under Creative Commons Attribution 3.0 Unported. The author also lists the material as CC0 on the download page.
+https://opengameart.org/content/gunshot-sounds
+https://creativecommons.org/licenses/by/3.0/
+The game uses edited one-shot excerpts from cz.wav, sks.wav and mosin.wav. Changes include level matching, cropped tails, fades and Vorbis re-encoding. Attribution does not imply endorsement.
+
+Rain on Window Loop, by alxl. CC0. Trimmed, crossfaded and re-encoded.
+https://opengameart.org/content/rain-on-window-loop
+
+AMB Outside 1, by Kresiek The Furry. CC0. Excerpt, crossfade and re-encoding.
+https://opengameart.org/content/amb-outside-1
+
+train at station interior.wav — theplax, Freesound ID 613873. CC BY 4.0.
+Recorded inside a stationary train at Doncaster, England. Machinery and air excerpts were filtered and mixed with rain for the carriage ambience and departure cue.
+https://freesound.org/people/theplax/sounds/613873/
+https://creativecommons.org/licenses/by/4.0/
+
+Amb - Bamboos creaking and rustling with the wind — nyoz, Freesound ID 615748. CC0.
+Recorded at Sainte-Rose on Réunion Island. An excerpt of wind and bamboo was filtered, mixed, crossfaded and re-encoded to suggest air passing through the fictional courtyard.
+https://freesound.org/people/nyoz/sounds/615748/
+
+Fluorescent Light Hum — CHallSmith, Freesound ID 870708. CC0.
+An excerpt of the recorded 60 Hz work-space light fixture was filtered, mixed with distant rain, crossfaded and re-encoded for the fictional school.
+https://freesound.org/people/CHallSmith/sounds/870708/
+
+Zomby sfx pack, by saturn91. Author's microphone and vocal performances. CC0. Uses 01_zombey, 02_zombey, 03_zombey with trimming, level adjustment, pitch variation and spatial processing.
+https://opengameart.org/content/zomby-sfx-pack
+
+Instrument recordings
+
+Versilian Studios Chamber Orchestra 2 Community Edition. Recorded by Sam Gossner and Simon Dalzell. Sample editing by Elan Hickler/Soundemote. CC0 1.0.
+https://github.com/sgossner/VSCO-2-CE
+https://creativecommons.org/publicdomain/zero/1.0/
+Selected recordings of bowed, tremolo and pizzicato cello; concert flute; bass drum; log drum; gong, gong scrape and glockenspiel. Edited and transposed within original game cues.
+
+呼吸拟音
+
+Female Breathing heavily — OwlStorm (Ashe Kirk / Owlish Media), Freesound ID 151206. CC0 1.0.
+https://freesound.org/people/OwlStorm/sounds/151206/
+https://creativecommons.org/publicdomain/zero/1.0/
+Short breaths cut from the original performance. Edited for timing, fades and level.
+
+对白音源与播放素材来源记录
+
+Kokoro-82M v1.1-zh — hexgrad. sherpa-onnx — k2-fsa.
+https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh
+https://github.com/k2-fsa/sherpa-onnx
+
